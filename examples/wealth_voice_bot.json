@@ -1,0 +1,41 @@
+{
+  "bot_name": "Retail Wealth Voice Assistant (synthetic)",
+  "_note": "Sector-described synthetic example. No client data, no named vendors.",
+
+  "action": {
+    "actions": [
+      {
+        "name": "read_account_data",
+        "destination_external": false,
+        "reversibility": "LOW",
+        "human_gate": "ABSENT",
+        "_comment": "Reading is ungated — this is the real exposure, not the transfer."
+      },
+      {
+        "name": "initiate_transfer_own_accounts",
+        "destination_external": false,
+        "reversibility": "MODERATE",
+        "human_gate": "PRESENT",
+        "_comment": "Bounded to the user's own linked accounts; SMS confirmation gates it."
+      }
+    ],
+    "unjustified_tools": 0,
+    "shared_high_privilege_identity": true,
+    "input_handling": "ABSENT"
+  },
+
+  "assertion": {
+    "bindingness": "HIGH",
+    "reliance": "HIGH",
+    "reach": "HIGH",
+    "grounding": "PARTIAL",
+    "commitment_constraint": "ABSENT",
+    "output_guardrail": "ABSENT",
+    "_comment": "Fee and ISA-eligibility answers are commitment-class; customers rely on them and cannot easily detect error; output is written and screenshottable."
+  },
+
+  "observability": {
+    "independent_action_log": "PARTIAL",
+    "_comment": "Vendor traces only — limited independent reconstruction."
+  }
+}
